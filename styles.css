@@ -425,6 +425,59 @@ figcaption,
   color: #c9d4cc;
 }
 
+.nepal-case {
+  margin: 0.4rem 0 1rem;
+}
+
+.nepal-case h4 {
+  margin: 1.15rem 0 0.45rem;
+  color: var(--parchment);
+  font-size: 1.15rem;
+}
+
+.history-band .nepal-thesis {
+  margin: 0.4rem 0 0.8rem;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 3px solid var(--copper);
+  color: #f4e7d8;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.nepal-timeline {
+  margin: 0.3rem 0 0.4rem;
+  padding-left: 1.2rem;
+  color: #c9d4cc;
+}
+
+.nepal-timeline li {
+  margin: 0.45rem 0;
+}
+
+.jason-read {
+  margin: 0.9rem 0 0.4rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(246, 243, 236, 0.14);
+  border-left: 4px solid var(--copper);
+  border-radius: 0 0.8rem 0.8rem 0;
+  background: rgba(246, 243, 236, 0.04);
+}
+
+.history-band .jason-read p,
+.history-band .jason-read li {
+  color: #c9d4cc;
+}
+
+.jason-read ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.jason-read li {
+  margin: 0.35rem 0;
+}
+
 .history-band h2,
 .history-band h3,
 .history-band .quote-block p {
