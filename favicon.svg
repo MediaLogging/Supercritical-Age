@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Supercritical Age">
+  <rect width="64" height="64" rx="12" fill="#13201b"/>
+  <path d="M12 44c8-18 16-26 20-28 4 2 12 10 20 28" fill="none" stroke="#3f7d58" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="28" r="5.5" fill="#c86d3b"/>
+  <path d="M18 48h28" stroke="#f6f3ec" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
