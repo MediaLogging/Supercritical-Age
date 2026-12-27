@@ -405,6 +405,26 @@ figcaption,
   color: #c9d4cc;
 }
 
+.architecture-fear {
+  margin: 0.2rem 0 0.4rem;
+}
+
+.architecture-fear p {
+  margin: 0.7rem 0 0;
+  color: #c9d4cc;
+}
+
+#jfk-malthus-quote {
+  margin: 0.4rem 0 0.8rem;
+}
+
+#jfk-malthus-quote .archive-note {
+  margin: 0.7rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: #c9d4cc;
+}
+
 .history-band h2,
 .history-band h3,
 .history-band .quote-block p {
