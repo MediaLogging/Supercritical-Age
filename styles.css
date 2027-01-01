@@ -383,6 +383,126 @@ figcaption,
   max-width: 52rem;
 }
 
+.la-flood {
+  margin: 2rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+
+.la-flood h3 {
+  margin: 0.2rem 0 0.55rem;
+  color: var(--parchment);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+}
+
+.la-flood h4 {
+  margin: 1.15rem 0 0.4rem;
+  color: var(--parchment);
+  font-size: 1.08rem;
+}
+
+.la-flood > p,
+.la-note {
+  max-width: 52rem;
+  color: #c9d4cc;
+}
+
+.la-table-wrap {
+  overflow-x: auto;
+  margin: 0.8rem 0 0.5rem;
+}
+
+.la-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.la-table caption {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 0.45rem;
+  color: #c9d4cc;
+}
+
+.la-table th,
+.la-table td {
+  border-bottom: 1px solid rgba(246, 243, 236, 0.14);
+  padding: 0.5rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  color: #c9d4cc;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.la-table th {
+  color: var(--parchment);
+}
+
+.la-table thead th {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .la-table,
+  .la-table thead,
+  .la-table tbody,
+  .la-table th,
+  .la-table td,
+  .la-table tr {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .la-table caption {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .la-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .la-table tr {
+    margin: 0 0 0.8rem;
+    padding: 0.55rem 0.65rem 0.35rem;
+    border: 1px solid rgba(246, 243, 236, 0.14);
+    border-radius: 0.7rem;
+  }
+
+  .la-table th,
+  .la-table td {
+    border-bottom: 0;
+    padding: 0.25rem 0;
+  }
+
+  .la-table td:nth-child(2)::before,
+  .la-table td:nth-child(3)::before {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--parchment);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+  }
+
+  .la-table td:nth-child(2)::before {
+    content: "What the sources say";
+  }
+
+  .la-table td:nth-child(3)::before {
+    content: "What that means for the system";
+  }
+}
+
 .infographic-gallery {
   margin: 0 0 1.8rem;
 }

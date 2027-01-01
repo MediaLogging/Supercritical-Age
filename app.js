@@ -77,30 +77,69 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+let hashScrollHeld = false;
+
 function scrollToCurrentHash() {
   const id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
   if (!id) return;
   const target = document.getElementById(id);
   if (!target) return;
+  const header = document.querySelector(".site-header");
+  const offset = (header ? header.getBoundingClientRect().height : 70) + 13;
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
   const html = document.documentElement;
   const previous = html.style.scrollBehavior;
   html.style.scrollBehavior = "auto";
-  target.scrollIntoView({ block: "start" });
+  window.scrollTo(0, top);
   html.style.scrollBehavior = previous;
 }
 
+function releaseHashScroll() {
+  hashScrollHeld = false;
+}
+
 function settleHashScroll() {
-  const images = [...document.images];
-  Promise.all(images.map((img) => {
+  if (!location.hash) return;
+  hashScrollHeld = true;
+  const imagesReady = Promise.all([...document.images].map((img) => {
     if (img.complete) return Promise.resolve();
     return new Promise((resolve) => {
       img.addEventListener("load", resolve, { once: true });
       img.addEventListener("error", resolve, { once: true });
     });
-  })).then(() => {
+  }));
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.all([imagesReady, fontsReady]).then(() => {
+    if (!hashScrollHeld) return;
     scrollToCurrentHash();
+    const observer = new ResizeObserver(() => {
+      if (hashScrollHeld) scrollToCurrentHash();
+    });
+    observer.observe(document.body);
+    requestAnimationFrame(() => {
+      if (hashScrollHeld) scrollToCurrentHash();
+    });
+    setTimeout(() => {
+      if (hashScrollHeld) scrollToCurrentHash();
+      observer.disconnect();
+      hashScrollHeld = false;
+    }, 1600);
   });
 }
 
 window.addEventListener("load", settleHashScroll);
-window.addEventListener("hashchange", scrollToCurrentHash);
+window.addEventListener("hashchange", () => {
+  hashScrollHeld = true;
+  scrollToCurrentHash();
+  setTimeout(() => {
+    if (hashScrollHeld) scrollToCurrentHash();
+    hashScrollHeld = false;
+  }, 400);
+});
+window.addEventListener("wheel", releaseHashScroll, { passive: true });
+window.addEventListener("touchstart", releaseHashScroll, { passive: true });
+window.addEventListener("keydown", (event) => {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+    releaseHashScroll();
+  }
+});
