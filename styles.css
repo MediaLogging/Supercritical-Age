@@ -327,6 +327,7 @@ figcaption,
 }
 
 .history-band .section-head p,
+.history-band .megaflood-copy p,
 .history-band .archive-note,
 .history-band .timeline-card p,
 .history-band .thesis-card p,
@@ -345,6 +346,41 @@ figcaption,
   font-family: var(--serif);
   font-size: 1.14rem;
   line-height: 1.5;
+}
+
+.early-warnings {
+  margin: 0 0 1.2rem;
+  padding: 0.9rem 1rem 0.75rem;
+  border: 1px solid rgba(246, 243, 236, 0.14);
+  border-left: 4px solid var(--copper);
+  border-radius: 0 0.8rem 0.8rem 0;
+  background: rgba(246, 243, 236, 0.04);
+}
+
+.early-warnings h3 {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--parchment);
+  font-size: 1.15rem;
+}
+
+.early-warnings-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #c9d4cc;
+}
+
+.early-warnings-list li {
+  margin: 0.4rem 0;
+}
+
+.megaflood-copy h3 {
+  margin: 1.35rem 0 0.45rem;
+  color: var(--parchment);
+  font-size: 1.2rem;
+}
+
+.megaflood-copy p {
+  max-width: 52rem;
 }
 
 .infographic-gallery {
