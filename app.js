@@ -76,3 +76,31 @@ document.addEventListener("keydown", (event) => {
     closeLightbox();
   }
 });
+
+function scrollToCurrentHash() {
+  const id = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (!target) return;
+  const html = document.documentElement;
+  const previous = html.style.scrollBehavior;
+  html.style.scrollBehavior = "auto";
+  target.scrollIntoView({ block: "start" });
+  html.style.scrollBehavior = previous;
+}
+
+function settleHashScroll() {
+  const images = [...document.images];
+  Promise.all(images.map((img) => {
+    if (img.complete) return Promise.resolve();
+    return new Promise((resolve) => {
+      img.addEventListener("load", resolve, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    });
+  })).then(() => {
+    scrollToCurrentHash();
+  });
+}
+
+window.addEventListener("load", settleHashScroll);
+window.addEventListener("hashchange", scrollToCurrentHash);
