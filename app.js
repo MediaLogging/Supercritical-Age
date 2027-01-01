@@ -39,12 +39,14 @@ filterButtons.forEach((button) => {
 
 function openLightbox(trigger) {
   lastFocus = trigger;
-  lightboxImage.src = trigger.dataset.full || trigger.currentSrc || trigger.src;
-  lightboxImage.alt = trigger.alt || "";
-  lightboxCaption.textContent = trigger.dataset.caption || trigger.alt || "";
+  const image = trigger.matches("img") ? trigger : trigger.querySelector("img");
+  lightboxImage.src = trigger.dataset.full || (image && (image.currentSrc || image.src)) || trigger.currentSrc || trigger.src || "";
+  lightboxImage.alt = trigger.dataset.alt || (image && image.alt) || trigger.alt || "";
+  lightboxCaption.textContent = trigger.dataset.caption || lightboxImage.alt || "";
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  lightbox.scrollTop = 0;
   lightboxClose.focus();
 }
 
@@ -56,14 +58,16 @@ function closeLightbox() {
   if (lastFocus) lastFocus.focus();
 }
 
-zoomTargets.forEach((image) => {
-  image.addEventListener("click", () => openLightbox(image));
-  image.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openLightbox(image);
-    }
-  });
+zoomTargets.forEach((target) => {
+  target.addEventListener("click", () => openLightbox(target));
+  if (target.matches("img")) {
+    target.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(target);
+      }
+    });
+  }
 });
 
 lightboxClose.addEventListener("click", closeLightbox);
