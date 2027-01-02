@@ -1378,6 +1378,34 @@ figcaption,
   margin: 0 0 1rem;
 }
 
+.support-box {
+  margin: 1.5rem 0 0;
+  padding: 0.85rem 1rem;
+  max-width: 40rem;
+  border: 1px solid rgba(246, 243, 236, 0.14);
+  border-left: 4px solid var(--copper);
+  border-radius: 0 0.8rem 0.8rem 0;
+  background: rgba(246, 243, 236, 0.04);
+}
+
+.support-box .mono-label {
+  margin: 0 0 0.35rem;
+  color: #f0c2a4;
+}
+
+.support-box p {
+  margin: 0;
+  color: #c9d4cc;
+}
+
+.site-footer .support-box {
+  margin-top: 1.6rem;
+}
+
+.history-band .support-box {
+  margin-top: 1.8rem;
+}
+
 .lightbox {
   position: fixed;
   inset: 0;
