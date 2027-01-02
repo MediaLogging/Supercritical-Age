@@ -348,13 +348,45 @@ figcaption,
   line-height: 1.5;
 }
 
-.early-warnings {
+.early-warnings,
+.sediment-sources {
   margin: 0 0 1.2rem;
   padding: 0.9rem 1rem 0.75rem;
   border: 1px solid rgba(246, 243, 236, 0.14);
   border-left: 4px solid var(--copper);
   border-radius: 0 0.8rem 0.8rem 0;
   background: rgba(246, 243, 236, 0.04);
+}
+
+.sediment-sources {
+  margin-top: 1.2rem;
+}
+
+.sediment-sources h3 {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--parchment);
+  font-size: 1.2rem;
+}
+
+.sediment-sources p,
+.sediment-sources blockquote p {
+  max-width: 52rem;
+  color: #c9d4cc;
+}
+
+.sediment-sources blockquote {
+  margin: 0.8rem 0;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 3px solid var(--copper);
+}
+
+.sediment-sources blockquote p {
+  color: #f4e7d8;
+  font-family: var(--serif);
+}
+
+.sediment-sources .sediment-cite {
+  font-size: 0.95rem;
 }
 
 .early-warnings h3 {
