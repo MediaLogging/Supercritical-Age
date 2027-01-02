@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://supercritical-age.apps.grok.bot/sitemap.xml
